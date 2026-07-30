@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Commandes · Le Paname Service</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- jsPDF + jspdf-autotable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,Helvetica Neue,sans-serif; }
+    body {
+      background:#0b0a0a;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:2rem 1rem;
+      background-image:radial-gradient(circle at 20% 30%, #1f1a14 0%, #0b0a0a 85%);
+    }
+    .card {
+      max-width:1400px;
+      width:100%;
+      background:#14100e;
+      border-radius:40px;
+      box-shadow:0 25px 50px -8px rgba(0,0,0,0.9),0 0 0 1px rgba(212,175,55,0.2);
+      padding:2rem 2rem 2.5rem;
+      border:1px solid #2a241e;
+    }
+    .header {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      gap:1.5rem;
+      margin-bottom:2rem;
+      border-bottom:1px solid #2f2822;
+      padding-bottom:1.2rem;
+    }
+    .header-left h1 {
+      font-size:2.2rem;
+      font-weight:700;
+      color:#e8d5a3;
+      display:flex;
+      align-items:center;
+      gap:0.75rem;
+      text-shadow:0 2px 4px rgba(0,0,0,0.6);
+    }
+    .header-left h1 i { color:#d4af37; font-size:2.2rem; }
+    .header-left .sub {
+      color:#b8a68b;
+      font-size:0.95rem;
+      margin-top:4px;
+      border-left:2px solid #d4af37;
+      padding-left:12px;
+    }
+    .header-actions {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:0.8rem;
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:0.6rem 1.4rem;
+      background:#1e1915;
+      border:1px solid #3d332b;
+      border-radius:40px;
+      font-weight:500;
+      font-size:0.9rem;
+      color:#e0d3c0;
+      cursor:pointer;
+      transition:0.2s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.6);
+    }
+    .btn i { color:#d4af37; }
+    .btn-primary {
+      background:#d4af37;
+      border-color:#e8c84a;
+      color:#0f0c0a;
+      font-weight:600;
+      box-shadow:0 0 12px rgba(212,175,55,0.25);
+    }
+    .btn-primary i { color:#0f0c0a; }
+    .btn-primary:hover {
+      background:#e5c14a;
+      border-color:#f0d45a;
+      transform:scale(1.02);
+      box-shadow:0 0 20px rgba(212,175,55,0.4);
+    }
+    .btn-outline:hover {
+      background:#2f2620;
+      border-color:#b3955a;
+      color:#f0e2cc;
+    }
+    .filter-bar {
+      background:#1c1713;
+      border-radius:60px;
+      padding:0.5rem 0.5rem 0.5rem 1.8rem;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:0.8rem;
+      border:1px solid #3d322a;
+      margin-bottom:2.2rem;
+      box-shadow:inset 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .filter-bar i { color:#c7a96b; }
+    .filter-bar input,.filter-bar select {
+      border:none;
+      background:transparent;
+      padding:0.5rem 0.2rem;
+      font-size:0.95rem;
+      outline:none;
+      color:#e8ddcf;
+      min-width:140px;
+    }
+    .filter-bar input::placeholder { color:#8f7c64; }
+    .filter-bar select option { background:#1c1713; color:#e8ddcf; }
+    .filter-divider { width:1px; height:28px; background:#3d322a; }
+    .filter-actions { margin-left:auto; display:flex; gap:6px; }
+    .filter-actions .btn {
+      padding:0.4rem 1.2rem;
+      font-size:0.85rem;
+      background:transparent;
+      border:none;
+      color:#d4af37;
+    }
+    .filter-actions .btn i { color:#d4af37; }
+    .filter-actions .btn:hover { background:#2f2620; border-radius:40px; color:#f0dfc7; }
+    .table-wrapper {
+      overflow-x:auto;
+      border-radius:24px;
+      border:1px solid #2f2822;
+      background:#0f0d0b;
+      margin-bottom:1.5rem;
+      box-shadow:0 8px 20px rgba(0,0,0,0.7);
+    }
+    table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.95rem; }
+    th {
+      text-align:left;
+      padding:1rem 1rem 0.8rem 1.5rem;
+      font-weight:600;
+      color:#e4d3b5;
+      background:#1b1612;
+      border-bottom:2px solid #d4af37;
+      white-space:nowrap;
+      text-transform:uppercase;
+      font-size:0.8rem;
+    }
+    td {
+      padding:1rem 1rem 1rem 1.5rem;
+      border-bottom:1px solid #26201b;
+      color:#d6cbbc;
+      vertical-align:middle;
+    }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:#1f1915; }
+    .badge {
+      display:inline-block;
+      padding:0.25rem 0.9rem;
+      border-radius:40px;
+      font-size:0.7rem;
+      font-weight:600;
+      text-transform:uppercase;
+      background:#2a241e;
+      color:#c7b8a2;
+      border:1px solid #3d322a;
+    }
+    .badge-livree { background:#1f2a1a; color:#c5d6a8; border-color:#7a9c4a; }
+    .badge-encours { background:#2f2818; color:#e8d48a; border-color:#b3953a; }
+    .badge-annulee { background:#2a1818; color:#e6a8a8; border-color:#a84a4a; }
+    .badge-pending { background:#1e242b; color:#9bb8d9; border-color:#4a7a9c; }
+    .action-icons i {
+      margin:0 6px;
+      color:#a08870;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:0.15s;
+    }
+    .action-icons i:hover { color:#d4af37; transform:scale(1.15); }
+    .action-icons i.fa-trash-can:hover { color:#d46a6a; }
+    .footer-table {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      padding:0.5rem 0.2rem 0;
+    }
+    .info-text { color:#a08870; font-size:0.9rem; }
+    .pagination { display:flex; gap:6px; align-items:center; }
+    .pagination button {
+      background:#1c1713;
+      border:1px solid #3d322a;
+      border-radius:30px;
+      padding:0.3rem 0.9rem;
+      font-size:0.85rem;
+      cursor:pointer;
+      color:#d6cbbc;
+    }
+    .pagination button.active {
+      background:#d4af37;
+      border-color:#e5c14a;
+      color:#0f0c0a;
+      font-weight:600;
+      box-shadow:0 0 12px rgba(212,175,55,0.3);
+    }
+    .pagination button:hover:not(.active) { background:#2f2620; border-color:#b3955a; }
+    @media (max-width:850px) {
+      .card { padding:1.5rem; }
+      .header { flex-direction:column; align-items:start; }
+      .filter-bar {
+        border-radius:30px;
+        padding:0.8rem 1rem;
+        flex-direction:column;
+        align-items:stretch;
+      }
+      .filter-bar .filter-divider { display:none; }
+      .filter-bar input,.filter-bar select { min-width:100%; padding:0.5rem 0; }
+      .filter-actions { margin-left:0; justify-content:flex-end; }
+      .header-actions { width:100%; justify-content:flex-start; }
+    }
+    @media (max-width:600px) {
+      th, td { padding:0.8rem 0.5rem; }
+      .action-icons i { margin:0 3px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1><i class="fas fa-crown"></i> Commandes · LPS</h1>
+      <div class="sub"><i class="fas fa-store-alt" style="margin-right:8px; color:#d4af37;"></i> 24 commandes · 12 clients actifs</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="exportPdfBtn"><i class="fas fa-file-pdf"></i> Exporter PDF</button>
+      <button class="btn btn-primary" id="newOrderBtn"><i class="fas fa-plus-circle"></i> Nouvelle commande</button>
+    </div>
+  </div>
+
+  <!-- FILTRES -->
+  <div class="filter-bar">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Rechercher client, ID..." oninput="filterTable()">
+    <div class="filter-divider"></div>
+    <i class="fas fa-filter"></i>
+    <select id="statusFilter" onchange="filterTable()">
+      <option value="all">Tous les statuts</option>
+      <option value="Livrée">Livrée</option>
+      <option value="En cours">En cours</option>
+      <option value="Annulée">Annulée</option>
+      <option value="En attente">En attente</option>
+    </select>
+    <div class="filter-divider"></div>
+    <select id="dateFilter" onchange="filterTable()">
+      <option value="all">Toutes les dates</option>
+      <option value="today">Aujourd'hui</option>
+      <option value="week">Cette semaine</option>
+      <option value="month">Ce mois</option>
+    </select>
+    <div class="filter-actions">
+      <button class="btn" id="resetFiltersBtn"><i class="fas fa-rotate-left"></i> Réinitialiser</button>
+    </div>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="table-wrapper">
+    <table id="orderTable">
+      <thead>
+        <tr><th>ID</th><th>Client</th><th>Montant</th><th>Date</th><th>Statut</th><th style="text-align:center;">Actions</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-table">
+    <span class="info-text" id="rowCount">Affichage de 0 commandes</span>
+    <div class="pagination" id="paginationControls">
+      <button id="prevPageBtn"><i class="fas fa-chevron-left"></i></button>
+      <button class="active">1</button>
+      <button id="nextPageBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Données initiales (montants en FCFA)
+    const orders = [
+      { id: '#1001', client: 'Sophie Martin', amount: '145 900 FCFA', date: '2026-07-29', status: 'Livrée' },
+      { id: '#1002', client: 'Thomas Lefèvre', amount: '89 500 FCFA', date: '2026-07-28', status: 'En cours' },
+      { id: '#1003', client: 'Emma Bernard', amount: '210 000 FCFA', date: '2026-07-27', status: 'Annulée' },
+      { id: '#1004', client: 'Lucas Moreau', amount: '56 300 FCFA', date: '2026-07-26', status: 'En attente' },
+      { id: '#1005', client: 'Chloé Dubois', amount: '312 750 FCFA', date: '2026-07-25', status: 'Livrée' },
+      { id: '#1006', client: 'Hugo Petit', amount: '99 990 FCFA', date: '2026-07-24', status: 'En cours' },
+      { id: '#1007', client: 'Inès Rousseau', amount: '178 400 FCFA', date: '2026-07-23', status: 'Livrée' },
+      { id: '#1008', client: 'Noah Garcia', amount: '45 200 FCFA', date: '2026-07-22', status: 'Annulée' },
+      { id: '#1009', client: 'Mila Martinez', amount: '267 000 FCFA', date: '2026-07-21', status: 'En attente' },
+      { id: '#1010', client: 'Léa Dupont', amount: '132 600 FCFA', date: '2026-07-20', status: 'Livrée' },
+      { id: '#1011', client: 'Adam Leroy', amount: '74 300 FCFA', date: '2026-07-19', status: 'En cours' },
+      { id: '#1012', client: 'Clara Fontaine', amount: '189 900 FCFA', date: '2026-07-18', status: 'Livrée' },
+    ];
+
+    let currentPage = 1;
+    const rowsPerPage = 5;
+    let filteredOrders = [...orders];
+
+    const tbody = document.getElementById('tableBody');
+    const rowCountSpan = document.getElementById('rowCount');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const dateFilter = document.getElementById('dateFilter');
+    const resetBtn = document.getElementById('resetFiltersBtn');
+
+    // Rendu du tableau
+    function renderTable() {
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      const pageItems = filteredOrders.slice(start, end);
+
+      if (pageItems.length === 0 && filteredOrders.length > 0) {
+        currentPage = Math.max(1, Math.ceil(filteredOrders.length / rowsPerPage));
+        return renderTable();
+      }
+
+      let html = '';
+      pageItems.forEach(order => {
+        const statusClass = 
+          order.status === 'Livrée' ? 'badge-livree' :
+          order.status === 'En cours' ? 'badge-encours' :
+          order.status === 'Annulée' ? 'badge-annulee' : 'badge-pending';
+        html += `
+          <tr>
+            <td><strong style="color:#e8d5a3;">${order.id}</strong></td>
+            <td><i class="fas fa-user-circle" style="color:#b3955a; margin-right:8px;"></i>${order.client}</td>
+            <td>${order.amount}</td>
+            <td>${order.date}</td>
+            <td><span class="badge ${statusClass}">${order.status}</span></td>
+            <td style="text-align:center;">
+              <div class="action-icons">
+                <i class="fas fa-pen" title="Modifier" onclick="editOrder('${order.id}')"></i>
+                <i class="fas fa-trash-can" title="Supprimer" onclick="deleteOrder('${order.id}')"></i>
+                <i class="fas fa-ellipsis-vertical" title="Détails" onclick="detailsOrder('${order.id}')"></i>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html || `<tr><td colspan="6" style="text-align:center; padding:2rem; color:#8f7c64;">Aucune commande trouvée</td></tr>`;
+      rowCountSpan.textContent = `Affichage de ${filteredOrders.length} commandes`;
+      updatePagination();
+    }
+
+    function updatePagination() {
+      const totalPages = Math.ceil(filteredOrders.length / rowsPerPage) || 1;
+      const pagContainer = document.getElementById('paginationControls');
+      let btnsHtml = `<button id="prevPageBtn"><i class="fas fa-chevron-left"></i></button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        btnsHtml += `<button class="${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+      }
+      btnsHtml += `<button id="nextPageBtn"><i class="fas fa-chevron-right"></i></button>`;
+      pagContainer.innerHTML = btnsHtml;
+      document.getElementById('prevPageBtn')?.addEventListener('click', prevPage);
+      document.getElementById('nextPageBtn')?.addEventListener('click', nextPage);
+    }
+
+    // Fonction de filtrage (appelée par les événements oninput/onchange)
+    function filterTable() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const statusVal = statusFilter.value;
+      const dateVal = dateFilter.value;
+      
+      filteredOrders = orders.filter(order => {
+        const matchSearch = order.id.toLowerCase().includes(searchTerm) || order.client.toLowerCase().includes(searchTerm);
+        if (!matchSearch) return false;
+        if (statusVal !== 'all' && order.status !== statusVal) return false;
+        if (dateVal !== 'all') {
+          const today = new Date();
+          const orderDate = new Date(order.date);
+          const diffTime = Math.floor((today - orderDate) / (1000 * 60 * 60 * 24));
+          if (dateVal === 'today' && diffTime > 0) return false;
+          if (dateVal === 'week' && diffTime > 7) return false;
+          if (dateVal === 'month' && diffTime > 30) return false;
+        }
+        return true;
+      });
+      currentPage = 1;
+      renderTable();
+    }
+
+    // --- FONCTION RÉINITIALISER : efface TOUS les filtres et restaure l'affichage complet ---
+    function resetFilters() {
+      // 1. Vider le champ de recherche
+      searchInput.value = '';
+      // 2. Remettre les selecteurs sur "all"
+      statusFilter.value = 'all';
+      dateFilter.value = 'all';
+      // 3. Recalculer filteredOrders avec TOUTES les commandes (aucun filtre)
+      filteredOrders = [...orders];
+      // 4. Remettre la page à 1
+      currentPage = 1;
+      // 5. Re-rendre le tableau
+      renderTable();
+    }
+
+    // Pagination
+    window.prevPage = function() { if (currentPage > 1) { currentPage--; renderTable(); } };
+    window.nextPage = function() { const totalPages = Math.ceil(filteredOrders.length / rowsPerPage); if (currentPage < totalPages) { currentPage++; renderTable(); } };
+    window.goToPage = function(page) { currentPage = page; renderTable(); };
+
+    // Actions sur les commandes
+    window.editOrder = function(id) {
+      const order = orders.find(o => o.id === id);
+      if (order) {
+        const newStatus = prompt(`Modifier le statut de ${id} (Livrée, En cours, Annulée, En attente) :`, order.status);
+        if (newStatus && ['Livrée','En cours','Annulée','En attente'].includes(newStatus)) {
+          order.status = newStatus;
+          filterTable();
+        } else if (newStatus !== null) alert('Statut invalide.');
+      }
+    };
+
+    window.deleteOrder = function(id) {
+      if (confirm(`Supprimer définitivement la commande ${id} ?`)) {
+        const index = orders.findIndex(o => o.id === id);
+        if (index !== -1) { orders.splice(index, 1); filterTable(); }
+      }
+    };
+
+    window.detailsOrder = function(id) {
+      const order = orders.find(o => o.id === id);
+      if (order) alert(`📋 Détails de ${id}\nClient : ${order.client}\nMontant : ${order.amount}\nDate : ${order.date}\nStatut : ${order.status}`);
+    };
+
+    // ---------- EXPORT PDF avec LOGO ----------
+    document.getElementById('exportPdfBtn')?.addEventListener('click', function() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('landscape', 'mm', 'a4');
+
+      const logoUrl = 'assets/logoPANSERV.png';
+      const img = new Image();
+      img.crossOrigin = 'Anonymous';
+      img.src = logoUrl;
+      
+      img.onload = function() {
+        doc.addImage(img, 'PNG', 15, 10, 35, 15);
+        doc.setFontSize(18);
+        doc.setTextColor(212, 175, 55);
+        doc.text('LE PANAME SERVICE', 55, 20);
+        doc.setFontSize(9);
+        doc.setTextColor(180, 160, 130);
+        doc.text('Gestion des Commandes', 55, 26);
+        doc.setDrawColor(212, 175, 55);
+        doc.setLineWidth(0.5);
+        doc.line(15, 32, 280, 32);
+        doc.setFontSize(9);
+        doc.setTextColor(150);
+        const dateStr = new Date().toLocaleDateString('fr-FR');
+        doc.text(`Exporté le ${dateStr}`, 250, 20);
+        
+        const tableData = filteredOrders.map(o => [o.id, o.client, o.amount, o.date, o.status]);
+        doc.autoTable({
+          startY: 38,
+          head: [['ID', 'Client', 'Montant (FCFA)', 'Date', 'Statut']],
+          body: tableData,
+          theme: 'plain',
+          styles: { fontSize: 9, textColor: [30, 30, 30], lineColor: [180, 160, 130], lineWidth: 0.2 },
+          headStyles: { fillColor: [20, 16, 14], textColor: [212, 175, 55], fontSize: 10, fontStyle: 'bold', halign: 'left' },
+          alternateRowStyles: { fillColor: [245, 240, 230] },
+          columnStyles: { 0: { cellWidth: 25 }, 1: { cellWidth: 45 }, 2: { cellWidth: 40 }, 3: { cellWidth: 30 }, 4: { cellWidth: 30 } },
+          margin: { left: 15, right: 15 },
+        });
+        
+        const finalY = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(9);
+        doc.setTextColor(120);
+        doc.text(`Total : ${filteredOrders.length} commandes · Montants en FCFA (Franc CFA)`, 15, finalY);
+        doc.text('Le Paname Service - Tous droits réservés', 15, finalY + 6);
+        doc.setFontSize(8);
+        doc.setTextColor(212, 175, 55);
+        doc.text('● FCFA ●', 250, finalY + 4);
+        doc.save(`commandes_LPS_${new Date().toISOString().slice(0,10)}.pdf`);
+      };
+      
+      img.onerror = function() {
+        alert('Erreur : impossible de charger le logo. Vérifiez le chemin assets/logoPANSERV.png');
+        // PDF sans logo
+        doc.setFontSize(16);
+        doc.setTextColor(212, 175, 55);
+        doc.text('LE PANAME SERVICE', 15, 20);
+        doc.setFontSize(9);
+        doc.setTextColor(180, 160, 130);
+        doc.text('Gestion des Commandes', 15, 26);
+        doc.setDrawColor(212, 175, 55);
+        doc.setLineWidth(0.5);
+        doc.line(15, 32, 280, 32);
+        doc.setFontSize(9);
+        doc.setTextColor(150);
+        const dateStr = new Date().toLocaleDateString('fr-FR');
+        doc.text(`Exporté le ${dateStr}`, 250, 20);
+        
+        const tableData = filteredOrders.map(o => [o.id, o.client, o.amount, o.date, o.status]);
+        doc.autoTable({
+          startY: 38,
+          head: [['ID', 'Client', 'Montant (FCFA)', 'Date', 'Statut']],
+          body: tableData,
+          theme: 'plain',
+          styles: { fontSize: 9, textColor: [30, 30, 30], lineColor: [180, 160, 130], lineWidth: 0.2 },
+          headStyles: { fillColor: [20, 16, 14], textColor: [212, 175, 55], fontSize: 10, fontStyle: 'bold', halign: 'left' },
+          alternateRowStyles: { fillColor: [245, 240, 230] },
+          columnStyles: { 0: { cellWidth: 25 }, 1: { cellWidth: 45 }, 2: { cellWidth: 40 }, 3: { cellWidth: 30 }, 4: { cellWidth: 30 } },
+          margin: { left: 15, right: 15 },
+        });
+        const finalY = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(9);
+        doc.setTextColor(120);
+        doc.text(`Total : ${filteredOrders.length} commandes · Montants en FCFA (Franc CFA)`, 15, finalY);
+        doc.text('Le Paname Service - Tous droits réservés', 15, finalY + 6);
+        doc.setFontSize(8);
+        doc.setTextColor(212, 175, 55);
+        doc.text('● FCFA ●', 250, finalY + 4);
+        doc.save(`commandes_LPS_${new Date().toISOString().slice(0,10)}.pdf`);
+      };
+    });
+
+    // Nouvelle commande
+    document.getElementById('newOrderBtn')?.addEventListener('click', function() {
+      const id = prompt("ID de la commande (ex: #1013) :");
+      if (!id) return;
+      const client = prompt("Nom du client :");
+      if (!client) return;
+      const amount = prompt("Montant (ex: 99 900 FCFA) :", "0 FCFA");
+      if (!amount) return;
+      const date = prompt("Date (AAAA-MM-JJ) :", new Date().toISOString().slice(0,10));
+      if (!date) return;
+      const status = prompt("Statut (Livrée, En cours, Annulée, En attente) :", "En attente");
+      if (!status || !['Livrée','En cours','Annulée','En attente'].includes(status)) {
+        alert("Statut invalide. Utilisez : Livrée, En cours, Annulée, En attente");
+        return;
+      }
+      orders.push({ id, client, amount, date, status });
+      filterTable();
+    });
+
+    // --- Événement du bouton Réinitialiser (correction concrète) ---
+    resetBtn.addEventListener('click', resetFilters);
+
+    // Exposer filterTable pour les événements HTML
+    window.filterTable = filterTable;
+    
+    // Initialisation
+    renderTable();
+  })();
+</script>
+
+</body>
+</html>

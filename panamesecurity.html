@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="Paname Security - Sécurité événementielle, gardiennage, sécurité rapprochée à Yaoundé, Cameroun. Protection optimale certifiée.">
+    <meta name="keywords" content="sécurité événementielle, agents de sécurité, gardiennage, sécurité rapprochée, Yaoundé, Cameroun">
+    <meta name="author" content="Le Paname Service">
+    <meta name="theme-color" content="#D4AF37">
+    
+    <title>Paname Security - Sécurité Professionnelle | Le Paname Service</title>
+
+    <!-- ============================================================ -->
+    <!-- === BIBLIOTHÈQUES === -->
+    <!-- ============================================================ -->
+    
+    <!-- 1. SWIPER CSS (version stable 11.0.5) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
+    
+    <!-- 2. FONT AWESOME 6 (version gratuite) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- 3. GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 4. JQUERY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js">
+    </script>
+
+    <style>
+        /* ===== STYLES COMPLETS ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #111111;
+            --dark-gray: #1a1a1a;
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8960C;
+            --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F4D03F 50%, #D4AF37 100%);
+            --white: #ffffff;
+            --white-off: #f8f9fa;
+            --gray-light: #e9ecef;
+            --gray-medium: #6c757d;
+            --text-dark: #212529;
+            --text-gray: #495057;
+            --success: #28a745;
+            --danger: #dc3545;
+            --whatsapp-color: #25D366;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+            --shadow: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 12px 24px rgba(0,0,0,0.12);
+            --gold-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+            --transition: all 0.3s ease;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --container-padding: 1rem;
+            --container-max-width: 1400px;
+            --border-radius: 0.5rem;
+            --border-radius-lg: 0.75rem;
+            --border-radius-full: 9999px;
+            --facebook-color: #1877F2;
+            --instagram-color: #E4405F;
+            --tiktok-color: #000000;
+            --youtube-color: #FF0000;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); color: var(--text-dark); background-color: var(--white); line-height: 1.6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+        .container { max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding); width: 100%; }
+
+        /* ========== HEADER TOP ========== */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 0.4rem 0;
+            border-bottom: 2px solid var(--gold);
+            overflow: hidden;
+        }
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .scrolling-banner {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            height: 32px;
+            min-width: 200px;
+        }
+        .scrolling-content {
+            display: flex;
+            animation: scrollBanner 20s linear infinite;
+            white-space: nowrap;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            align-items: center;
+        }
+        .scrolling-content:hover { animation-play-state: paused; }
+        .banner-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1.2rem;
+            font-size: 0.7rem;
+            color: var(--white);
+        }
+        .banner-item i { color: var(--gold); font-size: 0.8rem; }
+        .banner-item strong { color: var(--gold); }
+        @keyframes scrollBanner {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .customer-service {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            font-size: 0.7rem;
+        }
+        .customer-service a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .customer-service a:hover { color: var(--gold); }
+        .customer-service i { color: var(--gold); margin-right: 0.3rem; }
+
+        /* ========== HEADER MAIN ========== */
+        .header-main { background: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
+        .header-main .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 65px; padding: 0.5rem var(--container-padding); }
+        .logo { flex-shrink: 0; }
+        .logo img { height: 42px; width: auto; transition: var(--transition); max-width: 100%; }
+        .logo img:hover { transform: scale(1.02); }
+        .admin-badge-header { background: var(--gold-gradient); padding: 0.2rem 0.6rem; border-radius: var(--border-radius-full); font-size: 0.55rem; font-weight: 700; color: var(--primary-black); margin-left: 0.5rem; display: none; }
+        .admin-badge-header.show { display: inline-block; }
+        .search-wrapper { flex: 1; max-width: 500px; margin: 0 auto; min-width: 120px; }
+        .search-form { display: flex; border: 2px solid var(--gray-light); border-radius: var(--border-radius-full); overflow: hidden; transition: var(--transition); width: 100%; background: var(--white); }
+        .search-form:focus-within { border-color: var(--gold); box-shadow: var(--gold-shadow); }
+        .search-input { flex: 1; padding: 0.6rem 1.2rem; border: none; outline: none; font-size: 0.85rem; min-width: 0; width: 100%; background: transparent; }
+        .search-btn { background: var(--gold-gradient); border: none; padding: 0.6rem 1.5rem; cursor: pointer; font-weight: 600; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; color: var(--primary-black); }
+        .search-btn span { display: inline; }
+        .search-btn:hover { opacity: 0.85; }
+        .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+        .action-btn { position: relative; width: 40px; height: 40px; border-radius: var(--border-radius-full); display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--gray-light); cursor: pointer; transition: var(--transition); color: var(--text-dark); font-size: 1rem; text-decoration: none; }
+        .action-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--primary-black); transform: translateY(-2px); }
+        .cart-badge, .wishlist-badge { position: absolute; top: -5px; right: -5px; background: var(--gold-gradient); color: var(--primary-black); font-size: 0.5rem; font-weight: 800; min-width: 16px; height: 16px; border-radius: var(--border-radius-full); display: flex; align-items: center; justify-content: center; padding: 0 3px; border: 1px solid var(--white); }
+
+        /* ===== COULEURS UNIQUES POUR LES UTILISATEURS ===== */
+        .action-btn.user-logged-admin {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+        }
+        .action-btn.user-color-1 { background: #FF6B6B; border-color: #FF6B6B; color: white; }
+        .action-btn.user-color-2 { background: #4ECDC4; border-color: #4ECDC4; color: white; }
+        .action-btn.user-color-3 { background: #FFE66D; border-color: #FFE66D; color: #1a1a1a; }
+        .action-btn.user-color-4 { background: #A8E6CF; border-color: #A8E6CF; color: #1a1a1a; }
+        .action-btn.user-color-5 { background: #DDA0DD; border-color: #DDA0DD; color: #1a1a1a; }
+        .action-btn.user-color-6 { background: #FFB347; border-color: #FFB347; color: #1a1a1a; }
+        .action-btn.user-color-7 { background: #87CEEB; border-color: #87CEEB; color: #1a1a1a; }
+        .action-btn.user-color-8 { background: #F0E68C; border-color: #F0E68C; color: #1a1a1a; }
+        .action-btn.user-color-9 { background: #FFB6C1; border-color: #FFB6C1; color: #1a1a1a; }
+        .action-btn.user-color-10 { background: #98D8C8; border-color: #98D8C8; color: #1a1a1a; }
+
+        .sidebar-auth-btn.user-color-1 { background: #FF6B6B; color: white; }
+        .sidebar-auth-btn.user-color-2 { background: #4ECDC4; color: white; }
+        .sidebar-auth-btn.user-color-3 { background: #FFE66D; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-4 { background: #A8E6CF; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-5 { background: #DDA0DD; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-6 { background: #FFB347; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-7 { background: #87CEEB; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-8 { background: #F0E68C; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-9 { background: #FFB6C1; color: #1a1a1a; }
+        .sidebar-auth-btn.user-color-10 { background: #98D8C8; color: #1a1a1a; }
+
+        /* ========== MENU PRINCIPAL ========== */
+        .nav-wrapper {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--dark-gray) 100%);
+            border-bottom: 2px solid var(--gold);
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            position: sticky;
+            top: 65px;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.4rem var(--container-padding);
+            position: relative;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-item { position: relative; }
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.6rem 0.9rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.78rem;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            border-radius: var(--border-radius-full);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        /* ========== MENU RECTANGLES ========== */
+        .menu-rectangles {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .large-rectangle {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: var(--border-radius-full);
+            padding: 0.3rem 0.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .social-icons-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .social-icons-row a {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            text-decoration: none;
+            background: transparent;
+        }
+        .social-icons-row a.facebook { color: var(--facebook-color); }
+        .social-icons-row a.instagram { color: var(--instagram-color); }
+        .social-icons-row a.whatsapp { color: var(--whatsapp-color); }
+        .social-icons-row a.tiktok { color: var(--tiktok-color); }
+        .social-icons-row a.youtube { color: var(--youtube-color); }
+        .social-icons-row a:hover {
+            transform: translateY(-2px) scale(1.08);
+            filter: brightness(1.2);
+        }
+        .small-rectangle {
+            background: var(--gold-gradient);
+            border-radius: var(--border-radius-full);
+            border: 1px solid var(--gold-light);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .small-rectangle:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+            transform: scale(1.02);
+        }
+        .rectangle-header {
+            padding: 0.4rem 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            gap: 0.8rem;
+        }
+        .rectangle-header span {
+            color: var(--primary-black);
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .rectangle-header i { font-size: 0.8rem; color: var(--primary-black); }
+        .hamburger-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5px;
+            cursor: pointer;
+        }
+        .hamburger-mini span {
+            width: 16px;
+            height: 2px;
+            background: var(--primary-black);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ========== SERVICES SIDEBAR ========== */
+        .services-sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+        }
+        .services-sidebar-overlay.active { opacity: 1; visibility: visible; }
+        .services-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            z-index: 3001;
+            transition: right 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .services-sidebar.active { right: 0; }
+        .services-sidebar-header {
+            background: var(--primary-black);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--gold);
+            flex-shrink: 0;
+        }
+        .services-sidebar-header h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: var(--font-serif);
+        }
+        .close-sidebar-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        .close-sidebar-btn:hover { background: var(--gold); color: var(--primary-black); transform: rotate(90deg); }
+        .services-sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem;
+        }
+        .service-category-sidebar {
+            margin-bottom: 1.5rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .service-category-sidebar h4 {
+            background: rgba(212, 175, 55, 0.06);
+            color: var(--gold-dark);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0;
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .service-category-sidebar ul {
+            list-style: none;
+            padding: 0.3rem 0;
+        }
+        .service-category-sidebar ul li a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 1.2rem;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        .service-category-sidebar ul li a i {
+            width: 22px;
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+        .service-category-sidebar ul li a:hover {
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--gold-dark);
+            border-left-color: var(--gold);
+            padding-left: 1.5rem;
+        }
+        .services-sidebar-footer {
+            padding: 0.8rem 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            background: var(--white-off);
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .services-sidebar-footer p { font-size: 0.7rem; color: var(--gray-medium); }
+        .services-sidebar-footer .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .services-sidebar-footer .contact-info a {
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-size: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .services-sidebar-footer .contact-info a:hover { color: var(--gold); }
+
+        /* ========== MOBILE SIDEBAR ========== */
+        .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 1999; opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(3px); }
+        .menu-overlay.active { display: block; opacity: 1; }
+        .mobile-sidebar { position: fixed; top: 0; left: -100%; width: 85%; max-width: 360px; height: 100vh; background: var(--white); box-shadow: var(--shadow-lg); z-index: 2000; transition: left 0.3s ease; overflow: hidden; display: flex; flex-direction: column; }
+        .mobile-sidebar.active { left: 0; }
+        .sidebar-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; background: var(--primary-black); color: var(--gold); flex-shrink: 0; border-bottom: 2px solid var(--gold); }
+        .sidebar-header h3 { font-size: 1rem; font-family: var(--font-serif); display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+        .sidebar-close { background: rgba(255,255,255,0.08); border: none; font-size: 1.1rem; color: var(--gold); cursor: pointer; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .sidebar-close:hover { background: var(--gold); color: var(--primary-black); }
+        .sidebar-search { padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--gray-light); flex-shrink: 0; }
+        .sidebar-search .search-form { border: 1px solid var(--gray-light); display: flex; border-radius: var(--border-radius-full); overflow: hidden; width: 100%; }
+        .sidebar-search .search-input { flex: 1; padding: 0.5rem 0.8rem; border: none; outline: none; font-size: 0.8rem; background: transparent; }
+        .sidebar-search .search-btn { background: var(--gold-gradient); border: none; padding: 0.5rem 0.8rem; cursor: pointer; color: var(--primary-black); font-size: 0.85rem; }
+        .sidebar-nav-scroll { flex: 1; overflow-y: auto; padding: 0.3rem 0; }
+        .sidebar-nav { list-style: none; }
+        .sidebar-nav-item { border-bottom: 1px solid var(--gray-light); }
+        .sidebar-nav-link { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1.2rem; color: var(--text-dark); text-decoration: none; transition: var(--transition); font-weight: 500; cursor: pointer; font-size: 0.85rem; width: 100%; }
+        .sidebar-nav-link span { display: flex; align-items: center; gap: 0.7rem; flex: 1; }
+        .sidebar-nav-link span i { width: 24px; color: var(--gold-dark); font-size: 0.95rem; }
+        .sidebar-footer { padding: 0.8rem 1.2rem; border-top: 1px solid var(--gray-light); background: var(--white-off); flex-shrink: 0; }
+        .sidebar-auth-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.6rem; border-radius: var(--border-radius); background: var(--primary-black); color: var(--gold); border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: var(--transition); margin-bottom: 0.6rem; }
+        .sidebar-auth-btn:hover { background: var(--gold); color: var(--primary-black); }
+        .sidebar-contact { margin-top: 0.5rem; }
+        .sidebar-contact-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0; color: var(--text-gray); font-size: 0.75rem; }
+        .sidebar-contact-item i { color: var(--gold-dark); width: 18px; }
+        .sidebar-social { display: flex; gap: 8px; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--gray-light); flex-wrap: wrap; }
+        .sidebar-social-link { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gray-light); display: flex; align-items: center; justify-content: center; color: var(--gold-dark); text-decoration: none; transition: var(--transition); font-size: 0.85rem; }
+        .sidebar-social-link:hover { background: var(--primary-black); border-color: var(--primary-black); color: var(--gold); }
+        .sidebar-social-link.facebook-social:hover { background: var(--facebook-color); color: white; border-color: var(--facebook-color); }
+        .sidebar-social-link.instagram-social:hover { background: var(--instagram-color); color: white; border-color: var(--instagram-color); }
+        .sidebar-social-link.whatsapp-social:hover { background: var(--whatsapp-color); color: white; border-color: var(--whatsapp-color); }
+        .sidebar-social-link.tiktok-social:hover { background: var(--tiktok-color); color: white; border-color: var(--tiktok-color); }
+        .sidebar-social-link.youtube-social:hover { background: var(--youtube-color); color: white; border-color: var(--youtube-color); }
+        .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 8px; background: none; border: none; z-index: 2001; }
+        .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--white); border-radius: 2px; transition: var(--transition); transform-origin: center; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .main-nav { flex: 1; display: flex; justify-content: flex-start; }
+
+        /* ========== STORE HERO ========== */
+        .store-hero { background: linear-gradient(135deg, var(--primary-black) 0%, var(--dark-gray) 100%); padding: 2.5rem 0; margin-bottom: 1.5rem; border-bottom: 2px solid var(--gold); }
+        .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+        .hero-text h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.8rem; color: var(--white); font-family: var(--font-serif); }
+        .hero-text h1 span { color: var(--gold); }
+        .hero-text p { font-size: 0.95rem; color: var(--gray-light); margin-bottom: 1.5rem; }
+        .hero-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem; background: var(--gold-gradient); color: var(--primary-black); text-decoration: none; border-radius: var(--border-radius-full); font-weight: 700; transition: var(--transition); border: none; cursor: pointer; font-size: 0.85rem; }
+        .btn-outline { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: var(--gold-gradient); color: var(--primary-black); }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-whatsapp:hover { background: #128C7E; }
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--gold-shadow); }
+        .hero-image img { width: 100%; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); border: 3px solid var(--gold); cursor: pointer; transition: var(--transition); }
+        .hero-image img:hover { transform: scale(1.02); }
+
+        /* ========== TRUST ========== */
+        .trust-section { padding: 1rem 0; background: var(--white-off); border-bottom: 1px solid var(--gray-light); }
+        .trust-grid { display: flex; justify-content: center; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-gray); }
+        .trust-item i { color: var(--gold); font-size: 0.9rem; }
+
+        /* ========== STATS ========== */
+        .stats-section { padding: 1.5rem 0; background: var(--white-off); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .stat-card { text-align: center; padding: 1.2rem; background: var(--white); border-radius: var(--border-radius-lg); border: 1px solid var(--gray-light); transition: var(--transition); position: relative; overflow: hidden; }
+        .stat-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--gold-gradient); transform: scaleX(0); transition: transform 0.3s ease; }
+        .stat-card:hover::before { transform: scaleX(1); }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--gold-shadow); border-color: var(--gold); }
+        .stat-number { font-size: 1.8rem; font-weight: 800; color: var(--gold-dark); font-family: var(--font-serif); margin-bottom: 0.3rem; }
+        .stat-label { font-size: 0.8rem; color: var(--text-gray); }
+
+        /* ========== SERVICES ========== */
+        .services-section { padding: 1.5rem 0; background: var(--white); }
+        .section-header { text-align: center; margin-bottom: 1.5rem; }
+        .section-title { font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-weight: 700; font-family: var(--font-serif); position: relative; padding-bottom: 0.4rem; display: inline-block; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 50px; height: 3px; background: var(--gold-gradient); }
+        .section-subtitle { text-align: center; color: var(--text-gray); max-width: 700px; margin: 0 auto 1.5rem; font-size: 0.95rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .service-card { background: var(--white); border-radius: var(--border-radius-lg); padding: 1.2rem; text-align: center; transition: var(--transition); border: 1px solid var(--gray-light); cursor: pointer; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 3px; background: var(--gold-gradient); transition: left 0.3s ease; }
+        .service-card:hover::before { left: 0; }
+        .service-card:hover { transform: translateY(-4px); box-shadow: var(--gold-shadow); border-color: var(--gold); }
+        .service-icon { width: 60px; height: 60px; background: var(--gold-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem; }
+        .service-icon i { font-size: 1.5rem; color: var(--primary-black); }
+        .service-card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .service-card p { font-size: 0.75rem; color: var(--text-gray); }
+        .service-actions { display: flex; gap: 0.4rem; justify-content: center; margin-top: 0.6rem; }
+
+        /* ========== GALLERY ========== */
+        .gallery-section { padding: 1.5rem 0; background: #f5f3f0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+        .gallery-card { background: var(--white); border-radius: var(--border-radius-lg); overflow: hidden; transition: var(--transition); border: 1px solid var(--gray-light); }
+        .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--gold-shadow); border-color: var(--gold); }
+        .gallery-image { height: 200px; overflow: hidden; cursor: pointer; }
+        .gallery-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-card:hover .gallery-image img { transform: scale(1.05); }
+        .gallery-info { padding: 0.8rem; text-align: center; }
+        .gallery-info h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .gallery-info p { font-size: 0.7rem; color: var(--text-gray); }
+        .gallery-actions { display: flex; gap: 0.3rem; justify-content: center; margin-top: 0.3rem; }
+
+        /* ========== PACKS ========== */
+        .packs-section { padding: 1.5rem 0; background: var(--white); }
+        .packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+        .pack-card { background: var(--white); border-radius: var(--border-radius-lg); padding: 1.2rem; text-align: center; transition: var(--transition); border: 1px solid var(--gray-light); position: relative; }
+        .pack-card:hover { transform: translateY(-4px); box-shadow: var(--gold-shadow); border-color: var(--gold); }
+        .pack-icon { width: 60px; height: 60px; background: var(--gold-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem; }
+        .pack-icon i { font-size: 1.5rem; color: var(--primary-black); }
+        .pack-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--gold-dark); }
+        .pack-price { font-size: 1.2rem; font-weight: 700; color: var(--gold-dark); margin-bottom: 0.8rem; }
+        .pack-features { list-style: none; margin: 0.8rem 0; }
+        .pack-features li { padding: 0.3rem 0; font-size: 0.75rem; color: var(--text-gray); border-bottom: 1px solid var(--gray-light); display: flex; align-items: center; gap: 0.4rem; justify-content: center; }
+        .pack-features li i { color: var(--gold); }
+        .pack-badge { position: absolute; top: -5px; right: 10px; background: var(--gold-gradient); padding: 0.15rem 0.8rem; border-radius: var(--border-radius-full); font-size: 0.55rem; font-weight: 700; color: var(--primary-black); }
+        .pack-actions { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem; }
+
+        /* ========== CERTIFICATIONS ========== */
+        .certif-section { padding: 1.5rem 0; background: linear-gradient(135deg, var(--primary-black) 0%, var(--dark-gray) 100%); }
+        .certif-grid { display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap; }
+        .certif-item { text-align: center; color: var(--white); }
+        .certif-icon { font-size: 1.8rem; color: var(--gold); margin-bottom: 0.3rem; }
+        .certif-item h4 { font-size: 0.85rem; font-weight: 600; }
+        .certif-item p { font-size: 0.65rem; color: var(--gray-light); }
+
+        /* ========== TEAM ========== */
+        .team-section { padding: 1.5rem 0; background: #f5f3f0; }
+        .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+        .team-card { background: var(--white); border-radius: var(--border-radius-lg); overflow: hidden; transition: var(--transition); border: 1px solid var(--gray-light); text-align: center; }
+        .team-card:hover { transform: translateY(-4px); box-shadow: var(--gold-shadow); border-color: var(--gold); }
+        .team-image { height: 200px; overflow: hidden; cursor: pointer; }
+        .team-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .team-card:hover .team-image img { transform: scale(1.05); }
+        .team-info { padding: 0.8rem; }
+        .team-info h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .team-info p { font-size: 0.7rem; color: var(--gold-dark); }
+
+        /* ========== LIGHTBOX ========== */
+        .image-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+        }
+        .image-lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .image-lightbox .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-lightbox .lightbox-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            background: var(--primary-black);
+        }
+        .image-lightbox .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 5001;
+            background: none;
+            border: none;
+            opacity: 0.8;
+        }
+        .image-lightbox .lightbox-close:hover {
+            transform: rotate(90deg);
+            opacity: 1;
+            color: var(--gold);
+        }
+        .image-lightbox .lightbox-caption {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            background: rgba(0,0,0,0.6);
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            font-size: 0.85rem;
+            text-align: center;
+            max-width: 80%;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 5001;
+            font-weight: 500;
+        }
+        .image-lightbox .lightbox-caption span { color: var(--gold); }
+
+        /* ========== CONTACT ========== */
+        .contact-section { padding: 1.5rem 0; background: var(--white-off); }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .contact-info h3, .contact-form h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--gold-dark); }
+        .contact-details { margin: 1rem 0; }
+        .contact-detail-item { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .contact-detail-item i { width: 38px; height: 38px; background: var(--gold-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-black); }
+        .contact-detail-item a { color: var(--text-dark); text-decoration: none; }
+        .contact-detail-item a:hover { color: var(--gold-dark); }
+        .contact-form { background: var(--white); padding: 1.2rem; border-radius: var(--border-radius-lg); border: 1px solid var(--gray-light); box-shadow: var(--shadow); }
+        .form-group { margin-bottom: 0.8rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--gray-light); border-radius: var(--border-radius); font-size: 0.8rem; background: var(--white); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); box-shadow: var(--gold-shadow); }
+
+        /* ========== NEWSLETTER ========== */
+        .newsletter-section { background: var(--white-off); padding: 1.5rem 0; }
+        .newsletter-wrapper { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .newsletter-content { display: flex; align-items: center; gap: 0.8rem; }
+        .newsletter-icon { width: 44px; height: 44px; background: var(--gold-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .newsletter-icon i { font-size: 1.1rem; color: var(--primary-black); }
+        .newsletter-text h3 { font-size: 1rem; font-weight: 700; }
+        .newsletter-text p { font-size: 0.75rem; color: var(--text-gray); }
+        .newsletter-form { display: flex; gap: 0.4rem; min-width: 320px; }
+        .newsletter-input { flex: 1; padding: 0.5rem 0.8rem; border: 1px solid var(--gray-light); border-radius: var(--border-radius-full); font-size: 0.75rem; outline: none; background: var(--white); }
+        .newsletter-input:focus { border-color: var(--gold); box-shadow: var(--gold-shadow); }
+        .newsletter-btn { padding: 0.5rem 1.2rem; background: var(--gold-gradient); border: none; border-radius: var(--border-radius-full); font-weight: 600; cursor: pointer; font-size: 0.75rem; white-space: nowrap; }
+
+        /* ========== FOOTER ========== */
+        .footer { background: var(--primary-black); color: var(--white); padding: 2.5rem 0 0; margin-top: auto; border-top: 3px solid var(--gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(212, 175, 55, 0.15); }
+        .footer-about p { color: var(--gray-light); margin: 0.8rem 0; font-size: 0.85rem; line-height: 1.7; }
+        .footer-logo { margin-bottom: 0.8rem; }
+        .footer-logo img { height: 45px; width: auto; max-width: 100%; }
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.4rem;
+            color: var(--gold);
+            font-family: var(--font-serif);
+        }
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 35px;
+            height: 2px;
+            background: var(--gold-gradient);
+        }
+        .footer-links { list-style: none; }
+        .footer-link { margin-bottom: 0.5rem; }
+        .footer-link a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .footer-link a:hover { color: var(--gold); transform: translateX(4px); }
+        .contact-item-footer {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+        .contact-item-footer i { color: var(--gold); width: 18px; }
+        .social-links { display: flex; gap: 0.6rem; margin-top: 1.2rem; flex-wrap: wrap; }
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .social-link.facebook-footer { color: var(--facebook-color); }
+        .social-link.instagram-footer { color: var(--instagram-color); }
+        .social-link.whatsapp-footer { color: var(--whatsapp-color); }
+        .social-link.tiktok-footer { color: var(--tiktok-color); }
+        .social-link.youtube-footer { color: var(--youtube-color); }
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.08);
+            background: rgba(255,255,255,0.1);
+            filter: brightness(1.2);
+        }
+        .footer-bottom { padding: 1.2rem 0; }
+        .footer-bottom .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+        .copyright { font-size: 0.8rem; color: var(--gray-light); }
+        .copyright a { color: var(--gold); text-decoration: none; }
+        .payment-methods { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+        .payment-methods img { height: 30px; width: auto; background: var(--white); padding: 0.15rem 0.4rem; border-radius: var(--border-radius); transition: var(--transition); max-width: 55px; object-fit: contain; }
+        .payment-methods img:hover { transform: scale(1.05); }
+
+        /* ========== FLOATING BUTTONS ========== */
+        .floating-buttons { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 0.5rem; z-index: 998; }
+        .whatsapp-btn { width: 52px; height: 52px; border-radius: 50%; background: var(--whatsapp-color); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35); transition: var(--transition); }
+        .whatsapp-btn:hover { transform: scale(1.08); background: #128C7E; }
+        .whatsapp-btn img { width: 28px; height: 28px; }
+        .back-to-top { width: 52px; height: 52px; border-radius: 50%; background: var(--gold-gradient); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--primary-black); font-size: 1.2rem; cursor: pointer; opacity: 0; visibility: hidden; transition: var(--transition); box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3); }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* ========== MODAL ========== */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center; z-index: 3002; opacity: 0; visibility: hidden; transition: var(--transition); backdrop-filter: blur(3px); }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--white); border-radius: var(--border-radius-lg); padding: 2rem; max-width: 420px; width: 92%; position: relative; transform: scale(0.96); transition: var(--transition); box-shadow: 0 20px 60px rgba(0,0,0,0.4); max-height: 90vh; overflow-y: auto; }
+        .modal.active .modal-content { transform: scale(1); }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--gray-medium); transition: var(--transition); }
+        .modal-close:hover { color: var(--primary-black); transform: rotate(90deg); }
+        .modal-header { text-align: center; margin-bottom: 1.2rem; }
+        .modal-header h2 { font-size: 1.6rem; color: var(--gold-dark); font-family: var(--font-serif); margin-bottom: 0.3rem; }
+        .modal-header p { color: var(--text-gray); font-size: 0.85rem; }
+        .auth-tabs { display: flex; gap: 0.8rem; margin: 1.2rem 0; border-bottom: 2px solid var(--gray-light); flex-wrap: wrap; }
+        .auth-tab { flex: 1; padding: 0.6rem; background: none; border: none; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; font-size: 0.9rem; transition: var(--transition); color: var(--text-gray); min-width: 70px; }
+        .auth-tab.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
+        .auth-tab:hover { color: var(--gold-dark); }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .form-group-modal { margin-bottom: 1rem; }
+        .form-group-modal label { display: block; margin-bottom: 0.2rem; font-weight: 600; font-size: 0.8rem; color: var(--text-dark); }
+        .form-group-modal input { width: 100%; padding: 0.7rem 1rem; border: 2px solid var(--gray-light); border-radius: var(--border-radius); font-size: 0.9rem; transition: var(--transition); }
+        .form-group-modal input:focus { outline: none; border-color: var(--gold); box-shadow: var(--gold-shadow); }
+        .auth-submit { width: 100%; padding: 0.8rem; background: var(--gold-gradient); border: none; border-radius: var(--border-radius); font-weight: 700; cursor: pointer; font-size: 0.95rem; margin-top: 0.5rem; transition: var(--transition); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25); color: var(--primary-black); }
+        .auth-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35); }
+
+        /* ========== NOTIFICATION ========== */
+        .notification-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 0.4rem; max-width: 92%; }
+        .notification { background: var(--white); padding: 0.8rem 1.2rem; border-radius: var(--border-radius); box-shadow: 0 8px 25px rgba(0,0,0,0.12); display: flex; align-items: center; gap: 0.6rem; transform: translateX(400px); transition: transform 0.3s ease; max-width: 360px; border-left: 4px solid; font-weight: 500; font-size: 0.9rem; }
+        .notification.show { transform: translateX(0); }
+        .notification-success { border-left-color: var(--success); }
+        .notification-error { border-left-color: var(--danger); }
+        .notification i { font-size: 1.1rem; }
+        .notification-success i { color: var(--success); }
+        .notification-error i { color: var(--danger); }
+        .notification button { background: none; border: none; cursor: pointer; padding: 0 0 0 0.5rem; font-size: 0.9rem; color: var(--gray-medium); }
+        .notification button:hover { color: var(--text-dark); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .menu-rectangles { width: 100%; justify-content: space-between; margin-top: 0.3rem; }
+            .large-rectangle { min-width: auto; flex: 1; }
+            .small-rectangle { min-width: auto; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .packs-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .certif-grid { gap: 1rem; }
+        }
+        @media (max-width: 860px) {
+            .hamburger { display: flex; }
+            .main-nav { display: none; }
+            .header-main .container { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+            .header-main .container .logo { order: 1; align-self: flex-start; }
+            .header-main .container .header-actions { order: 2; align-self: flex-end; margin-top: -46px; }
+            .header-main .container .search-wrapper { order: 3; max-width: 100%; width: 100%; margin: 0; }
+            .search-btn span { display: none; }
+            .search-btn { padding: 0.5rem 1rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .packs-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .newsletter-wrapper { flex-direction: column; text-align: center; }
+            .newsletter-content { flex-direction: column; }
+            .newsletter-form { min-width: 100%; flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; }
+            .footer-title::after { left: 50%; transform: translateX(-50%); }
+            .footer-links { text-align: center; }
+            .footer-link a { justify-content: center; }
+            .contact-item-footer { justify-content: center; }
+            .social-links { justify-content: center; }
+            .footer-bottom .container { flex-direction: column; text-align: center; }
+            .payment-methods { justify-content: center; }
+            .header-actions { gap: 0.4rem; }
+            .action-btn { width: 36px; height: 36px; font-size: 0.95rem; }
+            .header-top .container { flex-direction: column; text-align: center; }
+            .customer-service { justify-content: center; flex-wrap: wrap; }
+            .mobile-sidebar { max-width: 100%; width: 100%; }
+            .menu-rectangles { flex-direction: column; }
+            .small-rectangle, .large-rectangle { width: 100%; }
+            .social-icons-row { justify-content: center; }
+            .services-sidebar { max-width: 100%; }
+            .nav-wrapper { top: 0; }
+            .trust-grid { gap: 0.8rem; }
+            .certif-grid { gap: 0.8rem; }
+        }
+        @media (max-width: 480px) {
+            .header-main .container { padding: 0.3rem 0.75rem; }
+            .header-main .container .header-actions { margin-top: -40px; }
+            .hero-image { margin-top: 1rem; }
+            .logo img { height: 36px; }
+            .banner-item { font-size: 0.6rem; padding: 0 0.6rem; }
+            .header-actions { gap: 0.3rem; }
+            .action-btn { width: 34px; height: 34px; font-size: 0.85rem; }
+            .modal-content { padding: 1.5rem; }
+            .auth-tabs { gap: 0.4rem; }
+            .auth-tab { font-size: 0.75rem; padding: 0.5rem; min-width: 55px; }
+            .hero-image img { max-height: 200px; }
+        }
+        @media (max-width: 360px) {
+            .packs-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER TOP ========== -->
+    <div class="header-top">
+        <div class="container">
+            <div class="scrolling-banner">
+                <div class="scrolling-content">
+                    <span class="banner-item"><i class="fas fa-truck"></i> Livraison gratuite dès <strong>5000 Fcfa</strong></span>
+                    <span class="banner-item"><i class="fas fa-percent"></i> <strong>-30%</strong> sur Paname Wedding</span>
+                    <span class="banner-item"><i class="fas fa-shield-alt"></i> Paiement <strong>100% sécurisé</strong></span>
+                    <span class="banner-item"><i class="fas fa-clock"></i> Livraison <strong>24h-48h</strong> à Yaoundé</span>
+                    <span class="banner-item"><i class="fas fa-gift"></i> Cadeau surprise dès <strong>10000 Fcfa</strong></span>
+                    <span class="banner-item"><i class="fas fa-truck"></i> Livraison gratuite dès <strong>5000 Fcfa</strong></span>
+                    <span class="banner-item"><i class="fas fa-percent"></i> <strong>-30%</strong> sur Paname Wedding</span>
+                    <span class="banner-item"><i class="fas fa-shield-alt"></i> Paiement <strong>100% sécurisé</strong></span>
+                    <span class="banner-item"><i class="fas fa-clock"></i> Livraison <strong>24h-48h</strong> à Yaoundé</span>
+                    <span class="banner-item"><i class="fas fa-gift"></i> Cadeau surprise dès <strong>10000 Fcfa</strong></span>
+                </div>
+            </div>
+            <div class="customer-service">
+                <div><i class="fas fa-phone"></i> <a href="tel:+237657715482">+237 657 71 54 82</a></div>
+                <div><i class="fas fa-envelope"></i> <a href="mailto:lepanameservice@gmail.com">lepanameservice@gmail.com</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HEADER MAIN ========== -->
+    <div class="header-main">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="assets/logoPANSERV.png" alt="Le Paname Service"></a>
+                <span class="admin-badge-header" id="adminBadge"><i class="fas fa-shield-alt"></i> ADMIN</span>
+            </div>
+            <div class="search-wrapper">
+                <form class="search-form" id="desktopSearchForm">
+                    <input type="search" class="search-input" placeholder="Rechercher un service (sécurité, gardiennage, concert, mariage)..." id="desktopSearchInput">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i><span>Rechercher</span></button>
+                </form>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="adminDashboardBtn" style="display: none;"><i class="fas fa-chart-line"></i></button>
+                <button class="action-btn" id="adminLogoutBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i></button>
+                <button class="action-btn" id="userAccountBtn"><i class="far fa-user" id="userIcon"></i></button>
+                <a href="wishlist.html" class="action-btn"><i class="far fa-heart"></i><span class="wishlist-badge" id="wishlistBadge">0</span></a>
+                <a href="cart.html" class="action-btn"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartBadge">0</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MENU PRINCIPAL ========== -->
+    <div class="nav-wrapper">
+        <div class="container nav-container">
+            <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li class="nav-item"><a href="panamestore.html" class="nav-link">Paname Store</a></li>
+                    <li class="nav-item"><a href="panamemarket.html" class="nav-link">Paname Market</a></li>
+                    <li class="nav-item"><a href="panamewedding.html" class="nav-link">Paname Wedding</a></li>
+                    <li class="nav-item"><a href="panameevent.html" class="nav-link">Paname Event</a></li>
+                    <li class="nav-item"><a href="panameproduction.html" class="nav-link">Paname Production</a></li>
+                    <li class="nav-item"><a href="panamehouse.html" class="nav-link">Paname House</a></li>
+                    <li class="nav-item"><a href="panametravel.html" class="nav-link">Paname Travel</a></li>
+                    <li class="nav-item"><a href="livraisonexpress.html" class="nav-link">Livraison Express</a></li>
+                    <li class="nav-item"><a href="panamesecurity.html" class="nav-link active">Paname Security</a></li>
+                    <li class="nav-item"><a href="panameluxury.html" class="nav-link">Paname Luxury</a></li>
+                    <li class="nav-item"><a href="sante.html" class="nav-link">Santé</a></li>
+                    <li class="nav-item"><a href="auto_moto.html" class="nav-link">Auto-Moto</a></li>
+                    <li class="nav-item"><a href="montres-bijoux.html" class="nav-link">Montres & Bijoux</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-rectangles">
+                <div class="large-rectangle">
+                    <div class="social-icons-row">
+                        <a href="https://www.facebook.com/profile.php?id=61557575415489" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/lepanameservice237" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/+237657715482" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.tiktok.com/@lepanameservice237" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/@LePanameEvent" target="_blank" class="youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="small-rectangle" id="openServicesSidebar">
+                    <div class="rectangle-header">
+                        <span><i class="fas fa-concierge-bell"></i> Services</span>
+                        <div class="hamburger-mini">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SERVICES SIDEBAR ========== -->
+    <div class="services-sidebar-overlay" id="servicesSidebarOverlay"></div>
+    <div class="services-sidebar" id="servicesSidebar">
+        <div class="services-sidebar-header">
+            <h3><i class="fas fa-crown"></i> Le Paname Service</h3>
+            <button class="close-sidebar-btn" id="closeServicesSidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="services-sidebar-content">
+            <div class="service-category-sidebar">
+                <h4><i class="fas fa-store"></i> E-commerce</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="panamestore.html"><i class="fas fa-chevron-right"></i> Paname Store</a></li>
+                    <li><a href="panamemarket.html"><i class="fas fa-chevron-right"></i> Paname Market</a></li>
+                    <li><a href="sante.html"><i class="fas fa-chevron-right"></i> Santé</a></li>
+                    <li><a href="auto_moto.html"><i class="fas fa-chevron-right"></i> Auto-Moto</a></li>
+                    <li><a href="montres-bijoux.html"><i class="fas fa-chevron-right"></i> Montres & Bijoux</a></li>
+                </ul>
+            </div>
+            <div class="service-category-sidebar">
+                <h4><i class="fas fa-ring"></i> Événementiel</h4>
+                <ul>
+                    <li><a href="panamewedding.html"><i class="fas fa-chevron-right"></i> Paname Wedding</a></li>
+                    <li><a href="panameevent.html"><i class="fas fa-chevron-right"></i> Paname Event</a></li>
+                    <li><a href="panameproduction.html"><i class="fas fa-chevron-right"></i> Paname Production</a></li>
+                </ul>
+            </div>
+            <div class="service-category-sidebar">
+                <h4><i class="fas fa-home"></i> Habitat & Voyage</h4>
+                <ul>
+                    <li><a href="panamehouse.html"><i class="fas fa-chevron-right"></i> Paname House</a></li>
+                    <li><a href="panametravel.html"><i class="fas fa-chevron-right"></i> Paname Travel</a></li>
+                    <li><a href="livraisonexpress.html"><i class="fas fa-chevron-right"></i> Livraison Express</a></li>
+                </ul>
+            </div>
+            <div class="service-category-sidebar">
+                <h4><i class="fas fa-shield-alt"></i> Sécurité & Luxe</h4>
+                <ul>
+                    <li><a href="panamesecurity.html"><i class="fas fa-chevron-right"></i> Paname Security</a></li>
+                    <li><a href="panameluxury.html"><i class="fas fa-chevron-right"></i> Paname Luxury</a></li>
+                </ul>
+            </div>
+            <div class="service-category-sidebar">
+                <h4><i class="fas fa-headset"></i> Support</h4>
+                <ul>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="services-sidebar-footer">
+            <p><i class="fas fa-clock"></i> Disponible 24h/24 et 7j/7</p>
+            <div class="contact-info">
+                <a href="tel:+237657715482"><i class="fas fa-phone"></i> +237 657 71 54 82</a>
+                <a href="mailto:lepanameservice@gmail.com"><i class="fas fa-envelope"></i> lepanameservice@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MOBILE SIDEBAR ========== -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-crown"></i> Le Paname Service</h3>
+            <button class="sidebar-close" id="sidebarCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-search">
+            <form class="search-form" id="mobileSearchForm">
+                <input type="search" class="search-input" placeholder="Rechercher un service de sécurité..." id="mobileSearchInput">
+                <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+        <div class="sidebar-nav-scroll">
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item"><a href="index.html" class="sidebar-nav-link"><span><i class="fas fa-home"></i> Accueil</span></a></li>
+                <li class="sidebar-nav-item"><a href="panamestore.html" class="sidebar-nav-link"><span><i class="fas fa-laptop"></i> Paname Store</span></a></li>
+                <li class="sidebar-nav-item"><a href="panamemarket.html" class="sidebar-nav-link"><span><i class="fas fa-shopping-cart"></i> Paname Market</span></a></li>
+                <li class="sidebar-nav-item"><a href="panamewedding.html" class="sidebar-nav-link"><span><i class="fas fa-ring"></i> Paname Wedding</span></a></li>
+                <li class="sidebar-nav-item"><a href="panameevent.html" class="sidebar-nav-link"><span><i class="fas fa-calendar-alt"></i> Paname Event</span></a></li>
+                <li class="sidebar-nav-item"><a href="panameproduction.html" class="sidebar-nav-link"><span><i class="fas fa-video"></i> Paname Production</span></a></li>
+                <li class="sidebar-nav-item"><a href="panamehouse.html" class="sidebar-nav-link"><span><i class="fas fa-home"></i> Paname House</span></a></li>
+                <li class="sidebar-nav-item"><a href="panametravel.html" class="sidebar-nav-link"><span><i class="fas fa-plane"></i> Paname Travel</span></a></li>
+                <li class="sidebar-nav-item"><a href="livraisonexpress.html" class="sidebar-nav-link"><span><i class="fas fa-truck"></i> Livraison Express</span></a></li>
+                <li class="sidebar-nav-item"><a href="panamesecurity.html" class="sidebar-nav-link"><span><i class="fas fa-shield-alt"></i> Paname Security</span></a></li>
+                <li class="sidebar-nav-item"><a href="panameluxury.html" class="sidebar-nav-link"><span><i class="fas fa-gem"></i> Paname Luxury</span></a></li>
+                <li class="sidebar-nav-item"><a href="sante.html" class="sidebar-nav-link"><span><i class="fas fa-heartbeat"></i> Santé</span></a></li>
+                <li class="sidebar-nav-item"><a href="auto_moto.html" class="sidebar-nav-link"><span><i class="fas fa-car"></i> Auto-Moto</span></a></li>
+                <li class="sidebar-nav-item"><a href="montres-bijoux.html" class="sidebar-nav-link"><span><i class="fas fa-gem"></i> Montres & Bijoux</span></a></li>
+                <li class="sidebar-nav-item"><a href="contact.html" class="sidebar-nav-link"><span><i class="fas fa-envelope"></i> Contact</span></a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            <button class="sidebar-auth-btn" id="sidebarAuthBtn"><i class="far fa-user"></i><span>Mon compte</span></button>
+            <div class="sidebar-contact">
+                <div class="sidebar-contact-item"><i class="fas fa-phone"></i><span>+237 657 71 54 82</span></div>
+                <div class="sidebar-contact-item"><i class="fas fa-envelope"></i><span>lepanameservice@gmail.com</span></div>
+                <div class="sidebar-contact-item"><i class="fas fa-map-marker-alt"></i><span>Yaoundé, Cameroun</span></div>
+            </div>
+            <div class="sidebar-social">
+                <a href="https://www.facebook.com/profile.php?id=61557575415489" class="sidebar-social-link facebook-social"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/lepanameservice237" class="sidebar-social-link instagram-social"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/+237657715482" class="sidebar-social-link whatsapp-social"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.tiktok.com/@lepanameservice237" class="sidebar-social-link tiktok-social"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.youtube.com/@LePanameEvent" class="sidebar-social-link youtube-social"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <section class="store-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1><span>Paname Security</span><br>Protection professionnelle 24/7</h1>
+                    <p>Agents certifiés, surveillance électronique, sécurité événementielle et gardiennage. Plus de 500 événements sécurisés avec succès.</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn"><i class="fas fa-shield-alt"></i> Nos services</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fas fa-headset"></i> Devis gratuit</a>
+                    </div>
+                </div>
+                <div class="hero-image" onclick="openLightbox('assets/image/security.png', 'Paname Security - Protection professionnelle')">
+                    <img src="assets/image/security.png" alt="Paname Security" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1505497467049-59c1c42f54b5?w=600'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRUST ========== -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item"><i class="fas fa-check-circle"></i> Agrément N° 001/MT/2025</div>
+                <div class="trust-item"><i class="fas fa-shield-alt"></i> Certification ISO 9001</div>
+                <div class="trust-item"><i class="fas fa-medal"></i> 10+ ans d'expérience</div>
+                <div class="trust-item"><i class="fas fa-star"></i> 4.9/5 sur 500 avis</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">10+</div><div class="stat-label">Années d'expérience</div></div>
+                <div class="stat-card"><div class="stat-number">500+</div><div class="stat-label">Événements sécurisés</div></div>
+                <div class="stat-card"><div class="stat-number">100+</div><div class="stat-label">Agents formés</div></div>
+                <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">Disponibilité</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Nos services</h2><p class="section-subtitle">Des prestations de sécurité adaptées à tous vos besoins</p></div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Sécurité événementielle</h3>
+                    <p>Sécurisation de concerts, festivals, mariages et conférences</p>
+                    <div class="service-actions">
+                        <button class="btn" onclick="openService('Sécurité événementielle')"><i class="fas fa-paper-plane"></i> Demander</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Sécurité événementielle')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <h3>Gardiennage</h3>
+                    <p>Surveillance de sites, entreprises et domiciles</p>
+                    <div class="service-actions">
+                        <button class="btn" onclick="openService('Gardiennage')"><i class="fas fa-paper-plane"></i> Demander</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Gardiennage')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Sécurité rapprochée</h3>
+                    <p>Protection de personnalités et VIP</p>
+                    <div class="service-actions">
+                        <button class="btn" onclick="openService('Sécurité rapprochée')"><i class="fas fa-paper-plane"></i> Demander</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Sécurité rapprochée')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Conseil en sécurité</h3>
+                    <p>Audits et diagnostics de sécurité</p>
+                    <div class="service-actions">
+                        <button class="btn" onclick="openService('Conseil en sécurité')"><i class="fas fa-paper-plane"></i> Demander</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Conseil en sécurité')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Nos interventions</h2><p class="section-subtitle">Découvrez nos réalisations en images</p></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- ========== PACKS ========== -->
+    <section class="packs-section">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Nos packs sécurité</h2><p class="section-subtitle">Des formules adaptées à tous vos événements</p></div>
+            <div class="packs-grid">
+                <div class="pack-card">
+                    <div class="pack-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Pack Essentiel</h3>
+                    <div class="pack-price">150 000 Fcfa</div>
+                    <ul class="pack-features">
+                        <li><i class="fas fa-check"></i> 2 agents de sécurité</li>
+                        <li><i class="fas fa-check"></i> 4 heures de service</li>
+                        <li><i class="fas fa-check"></i> Équipement de base</li>
+                        <li><i class="fas fa-check"></i> Rapport d'intervention</li>
+                    </ul>
+                    <div class="pack-actions">
+                        <button class="btn" onclick="addToCart('pack-essentiel', 'Pack Essentiel', 150000)"><i class="fas fa-shopping-cart"></i> Réserver</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Pack Essentiel - 150000 Fcfa')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="pack-card">
+                    <div class="pack-badge">POPULAIRE</div>
+                    <div class="pack-icon"><i class="fas fa-star"></i></div>
+                    <h3>Pack Premium</h3>
+                    <div class="pack-price">350 000 Fcfa</div>
+                    <ul class="pack-features">
+                        <li><i class="fas fa-check"></i> 6 agents de sécurité</li>
+                        <li><i class="fas fa-check"></i> 8 heures de service</li>
+                        <li><i class="fas fa-check"></i> Équipement complet</li>
+                        <li><i class="fas fa-check"></i> Agent coordinateur</li>
+                        <li><i class="fas fa-check"></i> Rapport d'intervention</li>
+                    </ul>
+                    <div class="pack-actions">
+                        <button class="btn" onclick="addToCart('pack-premium', 'Pack Premium', 350000)"><i class="fas fa-shopping-cart"></i> Réserver</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Pack Premium - 350000 Fcfa')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+                <div class="pack-card">
+                    <div class="pack-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Pack Prestige</h3>
+                    <div class="pack-price">Sur devis</div>
+                    <ul class="pack-features">
+                        <li><i class="fas fa-check"></i> 12+ agents de sécurité</li>
+                        <li><i class="fas fa-check"></i> Service personnalisé</li>
+                        <li><i class="fas fa-check"></i> Équipement haute technologie</li>
+                        <li><i class="fas fa-check"></i> Coordinateur dédié</li>
+                        <li><i class="fas fa-check"></i> Caméras de surveillance</li>
+                    </ul>
+                    <div class="pack-actions">
+                        <button class="btn" onclick="showContactForm()"><i class="fas fa-paper-plane"></i> Devis gratuit</button>
+                        <button class="btn btn-whatsapp" onclick="orderWhatsApp('Pack Prestige')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CERTIFICATIONS ========== -->
+    <section class="certif-section">
+        <div class="container">
+            <div class="certif-grid">
+                <div class="certif-item"><div class="certif-icon"><i class="fas fa-certificate"></i></div><h4>Agrément Ministériel</h4><p>N° 001/MT/2025</p></div>
+                <div class="certif-item"><div class="certif-icon"><i class="fas fa-shield-alt"></i></div><h4>Certification ISO 9001</h4><p>Qualité certifiée</p></div>
+                <div class="certif-item"><div class="certif-icon"><i class="fas fa-medal"></i></div><h4>Médaille d'Excellence</h4><p>2023-2024</p></div>
+                <div class="certif-item"><div class="certif-icon"><i class="fas fa-users"></i></div><h4>Formation Continue</h4><p>Agents certifiés</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEAM ========== -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Notre équipe</h2><p class="section-subtitle">Des professionnels qualifiés à votre service</p></div>
+            <div class="team-grid" id="teamGrid"></div>
+        </div>
+    </section>
+
+    <!-- ========== NEWSLETTER ========== -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-content">
+                    <div class="newsletter-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <div class="newsletter-text">
+                        <h3>Restez informé</h3>
+                        <p>Recevez nos offres exclusives en avant-première</p>
+                    </div>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="newsletter-input" placeholder="Votre adresse email" required>
+                    <button type="submit" class="newsletter-btn">S'inscrire <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Contactez-nous</h2><p class="section-subtitle">Parlez-nous de vos besoins en sécurité</p></div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Informations</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail-item"><i class="fas fa-phone-alt"></i><div><strong>Téléphone</strong><br><a href="tel:+237657715482">+237 657 71 54 82</a></div></div>
+                        <div class="contact-detail-item"><i class="fab fa-whatsapp"></i><div><strong>WhatsApp</strong><br><a href="https://wa.me/+237657715482">+237 657 71 54 82</a></div></div>
+                        <div class="contact-detail-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><br><a href="mailto:lepanameservice@gmail.com">lepanameservice@gmail.com</a></div></div>
+                        <div class="contact-detail-item"><i class="fas fa-map-marker-alt"></i><div><strong>Adresse</strong><br>Yaoundé, Cameroun</div></div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Demande de devis</h3>
+                    <form id="securityForm">
+                        <div class="form-group"><input type="text" id="nom" placeholder="Votre nom *" required></div>
+                        <div class="form-group"><input type="email" id="email" placeholder="Votre email *" required></div>
+                        <div class="form-group"><input type="tel" id="tel" placeholder="Votre téléphone *" required></div>
+                        <div class="form-group"><input type="date" id="date" placeholder="Date de l'événement"></div>
+                        <div class="form-group"><input type="number" id="nbPersonnes" placeholder="Nombre de personnes"></div>
+                        <div class="form-group">
+                            <select id="service">
+                                <option value="">Service souhaité</option>
+                                <option>Sécurité événementielle</option>
+                                <option>Gardiennage</option>
+                                <option>Sécurité rapprochée</option>
+                                <option>Conseil en sécurité</option>
+                                <option>Pack Essentiel</option>
+                                <option>Pack Premium</option>
+                                <option>Pack Prestige</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><textarea rows="4" id="message" placeholder="Votre message..."></textarea></div>
+                        <button type="submit" class="btn" style="width:100%"><i class="fas fa-paper-plane"></i> Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo"><img src="assets/logoPANSERV.png" alt="Le Paname Service"></div>
+                    <p>Le Paname Service - Votre partenaire de confiance pour tous vos besoins en high-tech, sécurité, événementiel, alimentation et bien plus encore.</p>
+                    <div class="contact-item"><a href="https://maps.app.goo.gl/CzziPJ2yLc8sPuuv7"><i class="fas fa-map-marker-alt"></i><span>Yaoundé, Cameroun</span></a></div>
+                </div>
+                <div>
+                    <h4 class="footer-title">E-commerce</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li class="footer-link"><a href="panamestore.html"><i class="fas fa-chevron-right"></i> Paname Store</a></li>
+                        <li class="footer-link"><a href="panamemarket.html"><i class="fas fa-chevron-right"></i> Paname Market</a></li>
+                        <li class="footer-link"><a href="sante.html"><i class="fas fa-chevron-right"></i> Santé</a></li>
+                        <li class="footer-link"><a href="auto_moto.html"><i class="fas fa-chevron-right"></i> Auto-Moto</a></li>
+                        <li class="footer-link"><a href="montres-bijoux.html"><i class="fas fa-chevron-right"></i> Montres & Bijoux</a></li>
+                        <li class="footer-link"><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Nos services</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="panamewedding.html"><i class="fas fa-chevron-right"></i> Paname Wedding</a></li>
+                        <li class="footer-link"><a href="panamehouse.html"><i class="fas fa-chevron-right"></i> Paname House</a></li>
+                        <li class="footer-link"><a href="panametravel.html"><i class="fas fa-chevron-right"></i> Paname Travel</a></li>
+                        <li class="footer-link"><a href="panameevent.html"><i class="fas fa-chevron-right"></i> Paname Event</a></li>
+                        <li class="footer-link"><a href="panameproduction.html"><i class="fas fa-chevron-right"></i> Paname Production</a></li>
+                        <li class="footer-link"><a href="panamesecurity.html"><i class="fas fa-chevron-right"></i> Paname Security</a></li>
+                        <li class="footer-link"><a href="panameluxury.html"><i class="fas fa-chevron-right"></i> Paname Luxury</a></li>
+                        <li class="footer-link"><a href="livraisonexpress.html"><i class="fas fa-chevron-right"></i> Livraison Express</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="contact-item"><i class="fas fa-phone"></i><span>+237 657 71 54 82</span></div>
+                    <div class="contact-item"><i class="fas fa-phone"></i><span>+237 676 39 18 16</span></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><span>lepanameservice@gmail.com</span></div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61557575415489" class="social-link facebook-footer" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/lepanameservice237" class="social-link instagram-footer" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/+237657715482" class="social-link whatsapp-footer" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.tiktok.com/@lepanameservice237" class="social-link tiktok-footer" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/@LePanameEvent" class="social-link youtube-footer" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="copyright">&copy; 2020 <a href="index.html">Le Paname Service</a>. Tous droits réservés.</div>
+                    <div class="payment-methods">
+                        <img src="assets/om.jpg" alt="Orange Money" onerror="this.src='https://placehold.co/60x30/FF6600/white?text=OM'">
+                        <img src="assets/momo.jpg" alt="MTN Mobile Money" onerror="this.src='https://placehold.co/60x30/FFCC00/black?text=MTN'">
+                        <img src="assets/paypal.jpg" alt="PayPal" onerror="this.src='https://placehold.co/60x30/003087/white?text=PayPal'">
+                        <img src="assets/image/payment-1.png" alt="Visa" onerror="this.src='https://placehold.co/60x30/1A1F71/white?text=Visa'">
+                        <img src="assets/image/payment-2.png" alt="Mastercard" onerror="this.src='https://placehold.co/60x30/EB001B/white?text=MC'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING BUTTONS ========== -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/+237657715482" class="whatsapp-btn" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+        <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <!-- ========== LIGHTBOX ========== -->
+    <div class="image-lightbox" id="imageLightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Agrandissement">
+        </div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- ========== MODAL ========== -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" data-modal-close><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2>Bienvenue</h2>
+                <p>Connectez-vous ou créez un compte</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Connexion</button>
+                <button class="auth-tab" data-tab="register">Inscription</button>
+                <button class="auth-tab" data-tab="admin"><i class="fas fa-shield-alt"></i> Admin</button>
+            </div>
+            <form class="auth-form active" id="loginForm">
+                <div class="form-group-modal"><label>Email</label><input type="email" id="loginEmail" placeholder="votre@email.com" required></div>
+                <div class="form-group-modal"><label>Mot de passe</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
+                <button type="submit" class="auth-submit">Se connecter</button>
+            </form>
+            <form class="auth-form" id="registerForm">
+                <div class="form-group-modal"><label>Nom complet</label><input type="text" id="registerName" required></div>
+                <div class="form-group-modal"><label>Email</label><input type="email" id="registerEmail" required></div>
+                <div class="form-group-modal"><label>Téléphone</label><input type="tel" id="registerPhone" required></div>
+                <div class="form-group-modal"><label>Mot de passe</label><input type="password" id="registerPassword" required></div>
+                <div class="form-group-modal"><label>Confirmer</label><input type="password" id="registerConfirm" required></div>
+                <button type="submit" class="auth-submit">S'inscrire</button>
+            </form>
+            <form class="auth-form" id="adminForm">
+                <div class="form-group-modal"><label>Email admin</label><input type="email" id="adminEmail" placeholder="admin@lepaname.com" required></div>
+                <div class="form-group-modal"><label>Mot de passe</label><input type="password" id="adminPassword" placeholder="••••••••" required></div>
+                <button type="submit" class="auth-submit"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== NOTIFICATION ========== -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // ==================== CONFIGURATION ====================
+        var CONFIG = {
+            WHATSAPP_NUMBER: '237657715482',
+            ADMIN_EMAIL: 'admin@lepaname.com',
+            ADMIN_PASSWORD: 'Admin123!',
+            SESSION_KEY: 'paname_user_session',
+            USERS_KEY: 'paname_users',
+            SESSION_DURATION: 7 * 24 * 60 * 60 * 1000
+        };
+
+        // ==================== GESTION DES UTILISATEURS ====================
+        function getUsers() {
+            try {
+                var data = localStorage.getItem(CONFIG.USERS_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) { return []; }
+        }
+
+        function saveUsers(users) {
+            try {
+                localStorage.setItem(CONFIG.USERS_KEY, JSON.stringify(users));
+            } catch (e) { /* ignore */ }
+        }
+
+        function createUser(name, email, phone, password) {
+            var users = getUsers();
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].email === email) {
+                    return { success: false, message: 'Cet email est déjà utilisé' };
+                }
+            }
+
+            var colorIndex = (users.length % 10) + 1;
+
+            var newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                password: password,
+                role: 'user',
+                color: colorIndex,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            saveUsers(users);
+            return { success: true, user: newUser };
+        }
+
+        function loginUser(email, password) {
+            var users = getUsers();
+            var user = null;
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].email === email && users[i].password === password) {
+                    user = users[i];
+                    break;
+                }
+            }
+            if (!user) {
+                return { success: false, message: 'Email ou mot de passe incorrect' };
+            }
+
+            var sessionData = {
+                userId: user.id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                role: user.role,
+                color: user.color || 1,
+                expires: Date.now() + CONFIG.SESSION_DURATION
+            };
+
+            try {
+                localStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify(sessionData));
+            } catch (e) { /* ignore */ }
+
+            return { success: true, user: user };
+        }
+
+        function getCurrentUser() {
+            try {
+                var data = localStorage.getItem(CONFIG.SESSION_KEY);
+                if (!data) return null;
+                var session = JSON.parse(data);
+                if (Date.now() > session.expires) {
+                    logoutUser();
+                    return null;
+                }
+                return session;
+            } catch (e) { return null; }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem(CONFIG.SESSION_KEY);
+            updateAuthUI();
+        }
+
+        function isUserLoggedIn() {
+            return getCurrentUser() !== null;
+        }
+
+        function isAdmin() {
+            var user = getCurrentUser();
+            return user !== null && user.role === 'admin';
+        }
+
+        var USER_COLORS = [
+            'user-color-1', 'user-color-2', 'user-color-3', 'user-color-4', 'user-color-5',
+            'user-color-6', 'user-color-7', 'user-color-8', 'user-color-9', 'user-color-10'
+        ];
+
+        function getUserColorClass(user) {
+            if (!user) return '';
+            if (user.role === 'admin') return 'user-logged-admin';
+            var colorIndex = (user.color || 1) - 1;
+            return USER_COLORS[colorIndex % USER_COLORS.length] || 'user-color-1';
+        }
+
+        // ==================== DONNÉES SECURITY ====================
+        var gallery = [
+            { id: 1, name: 'Sécurité Concert', type: 'Événementiel',
+                image: 'https://images.unsplash.com/photo-1505497467049-59c1c42f54b5?w=400' },
+            { id: 2, name: 'Sécurité Mariage', type: 'Événementiel',
+                image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400' },
+            { id: 3, name: 'Sécurité Conférence', type: 'Professionnel',
+                image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400' },
+            { id: 4, name: 'Gardiennage Site', type: 'Industriel',
+                image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400' },
+            { id: 5, name: 'Sécurité VIP', type: 'Rapprochée',
+                image: 'https://images.unsplash.com/photo-1544348817-5f2cf14b88c8?w=400' },
+            { id: 6, name: 'Surveillance Caméra', type: 'Technologique',
+                image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=400' }
+        ];
+
+        var team = [
+            { id: 1, name: 'Capitaine Paul', role: 'Responsable Sécurité',
+                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400' },
+            { id: 2, name: 'Lieutenant Marie', role: 'Coordinatrice',
+                image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400' },
+            { id: 3, name: 'Sergent David', role: 'Superviseur',
+                image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400' },
+            { id: 4, name: 'Agent Sophie', role: 'Sécurité Rapprochée',
+                image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400' }
+        ];
+
+        var WHATSAPP_NUMBER = '237657715482';
+        var cartCount = 0;
+        var wishlistCount = 0;
+
+        // ==================== FONCTIONS GLOBALES ====================
+        window.addToCart = function(id, name, price) {
+            cartCount++;
+            updateAllCartBadges();
+            var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            var existing = null;
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].id === id) { existing = cart[i]; break; }
+            }
+            if (existing) existing.quantity++;
+            else cart.push({ id: id, name: name, price: price, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showNotification(name + ' ajouté au panier', 'success');
+        };
+
+        window.orderWhatsApp = function(service) {
+            var user = getCurrentUser();
+            var message = 'Bonjour, je souhaite obtenir un devis pour le service suivant :\n\n' +
+                '🛡️ Service : ' + service + '\n' +
+                '📝 Détails : à définir ensemble\n';
+            if (user) {
+                message += '\n👤 Client : ' + user.name + '\n📧 Email : ' + user.email + '\n📱 Tél : ' + user.phone + '\n';
+            }
+            message += '\nMerci de me contacter pour plus d\'informations.';
+            var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+            showNotification('Demande pour "' + service + '" envoyée', 'success');
+        };
+
+        window.addToWishlist = function(id) {
+            wishlistCount++;
+            updateAllWishlistBadges();
+            showNotification('Ajouté aux favoris', 'success');
+        };
+
+        function updateAllCartBadges() {
+            var badges = document.querySelectorAll('.cart-badge');
+            for (var i = 0; i < badges.length; i++) {
+                badges[i].textContent = cartCount;
+                badges[i].style.display = cartCount > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function updateAllWishlistBadges() {
+            var badges = document.querySelectorAll('.wishlist-badge');
+            for (var i = 0; i < badges.length; i++) {
+                badges[i].textContent = wishlistCount;
+                badges[i].style.display = wishlistCount > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function showNotification(msg, type) {
+            type = type || 'success';
+            var container = document.getElementById('notificationContainer');
+            if (!container) return;
+            var n = document.createElement('div');
+            n.className = 'notification notification-' + type;
+            n.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + '"></i><span>' + msg + '</span><button onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>';
+            container.appendChild(n);
+            setTimeout(function() { n.classList.add('show'); }, 10);
+            setTimeout(function() {
+                n.classList.remove('show');
+                setTimeout(function() { n.remove(); }, 300);
+            }, 3500);
+        }
+
+        // ==================== AUTH UI ====================
+        function updateAuthUI() {
+            var user = getCurrentUser();
+            var isLoggedIn = user !== null;
+            var isAdminUser = isAdmin();
+
+            var userAccountBtn = document.getElementById('userAccountBtn');
+            var userIcon = document.getElementById('userIcon');
+            var sidebarAuthBtn = document.getElementById('sidebarAuthBtn');
+            var adminBadge = document.getElementById('adminBadge');
+            var adminDashboardBtn = document.getElementById('adminDashboardBtn');
+            var adminLogoutBtn = document.getElementById('adminLogoutBtn');
+
+            if (userAccountBtn && userIcon) {
+                if (isLoggedIn) {
+                    var colorClass = getUserColorClass(user);
+                    userAccountBtn.className = 'action-btn';
+                    userAccountBtn.classList.add(colorClass);
+                    userAccountBtn.title = user.role === 'admin' ? user.name + ' (Admin)' : user.name;
+
+                    if (isAdminUser) {
+                        userIcon.className = 'fas fa-shield-alt';
+                        userIcon.style.color = 'white';
+                    } else {
+                        userIcon.className = 'fas fa-user-circle';
+                        userIcon.style.color = 'white';
+                    }
+
+                    userAccountBtn.onclick = function() {
+                        if (confirm('🔓 Se déconnecter de ' + user.name + ' ?')) {
+                            logoutUser();
+                            showNotification('Déconnecté avec succès', 'success');
+                            updateAuthUI();
+                        }
+                    };
+                } else {
+                    userAccountBtn.className = 'action-btn';
+                    userAccountBtn.title = 'Mon compte';
+                    userIcon.className = 'far fa-user';
+                    userIcon.style.color = '';
+                    userAccountBtn.onclick = function() { openModal(); };
+                }
+            }
+
+            if (sidebarAuthBtn) {
+                if (isLoggedIn) {
+                    var colorClass2 = getUserColorClass(user);
+                    sidebarAuthBtn.className = 'sidebar-auth-btn ' + colorClass2;
+                    sidebarAuthBtn.style.color = user.role === 'admin' ? 'white' : 'white';
+                    sidebarAuthBtn.innerHTML = '<i class="fas fa-user-circle"></i><span>' + user.name + (user.role === 'admin' ? ' 👑' : '') + '</span>';
+                    sidebarAuthBtn.onclick = function() {
+                        if (confirm('🔓 Se déconnecter de ' + user.name + ' ?')) {
+                            logoutUser();
+                            showNotification('Déconnecté avec succès', 'success');
+                            updateAuthUI();
+                            closeMobileSidebar();
+                        }
+                    };
+                } else {
+                    sidebarAuthBtn.className = 'sidebar-auth-btn';
+                    sidebarAuthBtn.style.color = '';
+                    sidebarAuthBtn.innerHTML = '<i class="far fa-user"></i><span>Mon compte</span>';
+                    sidebarAuthBtn.onclick = function() {
+                        closeMobileSidebar();
+                        setTimeout(openModal, 300);
+                    };
+                }
+            }
+
+            if (adminBadge) adminBadge.classList.toggle('show', isAdminUser);
+            if (adminDashboardBtn) adminDashboardBtn.style.display = isAdminUser ? 'flex' : 'none';
+            if (adminLogoutBtn) adminLogoutBtn.style.display = isAdminUser ? 'flex' : 'none';
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderGallery(filteredList) {
+            var grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            var data = filteredList || gallery;
+            if (data.length === 0) {
+                grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem 1.5rem;background:var(--white);border-radius:var(--border-radius-lg);">' +
+                    '<i class="fas fa-search" style="font-size:3rem;display:block;opacity:0.2;margin-bottom:1rem;color:var(--gold);"></i>' +
+                    '<p style="font-size:1.1rem;font-weight:700;margin-bottom:0.3rem;">Aucune intervention trouvée</p>' +
+                    '<p style="font-size:0.8rem;color:var(--gray-medium);">Essayez un autre terme de recherche</p></div>';
+                return;
+            }
+            var html = '';
+            for (var i = 0; i < data.length; i++) {
+                var g = data[i];
+                html += '<div class="gallery-card">' +
+                    '<div class="gallery-image" onclick="openLightbox(\'' + g.image + '\', \'' + g.name + ' - ' + g.type + '\')">' +
+                    '<img src="' + g.image + '" alt="' + g.name + '" loading="lazy" onerror="this.src=\'https://placehold.co/400x300/1a1a1a/D4AF37?text=' + encodeURIComponent(g.name) + '\'">' +
+                    '</div>' +
+                    '<div class="gallery-info">' +
+                    '<h3>' + g.name + '</h3>' +
+                    '<p>' + g.type + '</p>' +
+                    '<div class="gallery-actions">' +
+                    '<button class="btn" onclick="event.stopPropagation(); addToCart(\'' + g.id + '\', \'' + g.name + '\', 250000)"><i class="fas fa-shopping-cart"></i></button>' +
+                    '<button class="btn btn-whatsapp" onclick="event.stopPropagation(); orderWhatsApp(\'' + g.type + '\')"><i class="fab fa-whatsapp"></i></button>' +
+                    '<button class="btn" onclick="event.stopPropagation(); addToWishlist(\'' + g.id + '\')"><i class="far fa-heart"></i></button>' +
+                    '</div></div></div>';
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderTeam() {
+            var grid = document.getElementById('teamGrid');
+            if (!grid) return;
+            var html = '';
+            for (var i = 0; i < team.length; i++) {
+                var t = team[i];
+                html += '<div class="team-card">' +
+                    '<div class="team-image" onclick="openLightbox(\'' + t.image + '\', \'' + t.name + ' - ' + t.role + '\')">' +
+                    '<img src="' + t.image + '" alt="' + t.name + '" loading="lazy" onerror="this.src=\'https://placehold.co/400x400/1a1a1a/D4AF37?text=' + encodeURIComponent(t.name) + '\'">' +
+                    '</div>' +
+                    '<div class="team-info"><h3>' + t.name + '</h3><p>' + t.role + '</p></div>' +
+                    '</div>';
+            }
+            grid.innerHTML = html;
+        }
+
+        // ==================== SEARCH ====================
+        function searchSecurity(query) {
+            if (!query || query.trim() === '') {
+                renderGallery();
+                showNotification('Affichage de toutes les interventions', 'success');
+                return;
+            }
+            var searchTerm = query.toLowerCase().trim();
+            var filtered = [];
+            for (var i = 0; i < gallery.length; i++) {
+                var g = gallery[i];
+                if (g.name.toLowerCase().includes(searchTerm) || g.type.toLowerCase().includes(searchTerm)) {
+                    filtered.push(g);
+                }
+            }
+            renderGallery(filtered);
+            if (filtered.length > 0) {
+                showNotification(filtered.length + ' intervention(s) trouvée(s)', 'success');
+            } else {
+                showNotification('Aucune intervention trouvée pour "' + query + '"', 'error');
+            }
+        }
+
+        function openService(service) {
+            var serviceSelect = document.getElementById('service');
+            if (serviceSelect) serviceSelect.value = service;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showNotification(service + ' - Remplissez le formulaire', 'success');
+        }
+
+        function showContactForm() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== LIGHTBOX ====================
+        function openLightbox(src, caption) {
+            var lightbox = document.getElementById('imageLightbox');
+            var img = document.getElementById('lightboxImage');
+            var cap = document.getElementById('lightboxCaption');
+            if (!lightbox || !img) return;
+            img.src = src;
+            cap.innerHTML = caption ? '<span>📷</span> ' + caption : '';
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            var lightbox = document.getElementById('imageLightbox');
+            if (!lightbox) return;
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== SIDEBARS ====================
+        function openServicesMenu() {
+            var sidebar = document.getElementById('servicesSidebar');
+            var overlay = document.getElementById('servicesSidebarOverlay');
+            if (sidebar) sidebar.classList.add('active');
+            if (overlay) overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeServicesMenu() {
+            var sidebar = document.getElementById('servicesSidebar');
+            var overlay = document.getElementById('servicesSidebarOverlay');
+            if (sidebar) sidebar.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openMobileSidebar() {
+            var sidebar = document.getElementById('mobileSidebar');
+            var overlay = document.getElementById('menuOverlay');
+            var hamburger = document.getElementById('hamburgerBtn');
+            if (sidebar) sidebar.classList.add('active');
+            if (overlay) overlay.classList.add('active');
+            if (hamburger) hamburger.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileSidebar() {
+            var sidebar = document.getElementById('mobileSidebar');
+            var overlay = document.getElementById('menuOverlay');
+            var hamburger = document.getElementById('hamburgerBtn');
+            if (sidebar) sidebar.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+            if (hamburger) hamburger.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== MODAL ====================
+        function openModal() {
+            var modal = document.getElementById('authModal');
+            if (modal) { modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; }
+        }
+
+        function closeModal() {
+            var modal = document.getElementById('authModal');
+            if (modal) { modal.classList.remove('active');
+                document.body.style.overflow = ''; }
+        }
+
+        // ==================== INIT ====================
+        function init() {
+            var savedCart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cartCount = 0;
+            for (var i = 0; i < savedCart.length; i++) {
+                cartCount += savedCart[i].quantity || 1;
+            }
+
+            renderGallery();
+            renderTeam();
+            updateAllCartBadges();
+            updateAllWishlistBadges();
+            updateAuthUI();
+
+            // Événements
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeLightbox();
+            });
+
+            // Services Sidebar
+            document.getElementById('openServicesSidebar')?.addEventListener('click', openServicesMenu);
+            document.getElementById('closeServicesSidebar')?.addEventListener('click', closeServicesMenu);
+            document.getElementById('servicesSidebarOverlay')?.addEventListener('click', closeServicesMenu);
+
+            // Mobile Sidebar
+            document.getElementById('hamburgerBtn')?.addEventListener('click', function() {
+                var sidebar = document.getElementById('mobileSidebar');
+                if (sidebar && sidebar.classList.contains('active')) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
+            });
+            document.getElementById('sidebarCloseBtn')?.addEventListener('click', closeMobileSidebar);
+            document.getElementById('menuOverlay')?.addEventListener('click', closeMobileSidebar);
+
+            // Search
+            document.getElementById('desktopSearchForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var input = document.getElementById('desktopSearchInput');
+                if (input) searchSecurity(input.value.trim());
+            });
+            document.getElementById('mobileSearchForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var input = document.getElementById('mobileSearchInput');
+                if (input) {
+                    var q = input.value.trim();
+                    if (q) { searchSecurity(q);
+                        closeMobileSidebar(); }
+                }
+            });
+
+            // Modal
+            document.querySelectorAll('[data-modal="auth"]').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var user = getCurrentUser();
+                    if (user) {
+                        if (confirm('🔓 Se déconnecter de ' + user.name + ' ?')) {
+                            logoutUser();
+                            showNotification('Déconnecté avec succès', 'success');
+                            updateAuthUI();
+                        }
+                    } else {
+                        openModal();
+                    }
+                });
+            });
+            document.querySelector('[data-modal-close]')?.addEventListener('click', closeModal);
+            document.getElementById('authModal')?.addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            // Auth Tabs
+            document.querySelectorAll('.auth-tab').forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    var target = this.dataset.tab;
+                    document.querySelectorAll('.auth-tab').forEach(function(t) { t.classList.remove('active'); });
+                    document.querySelectorAll('.auth-form').forEach(function(f) { f.classList.remove('active'); });
+                    this.classList.add('active');
+                    var form = document.getElementById(target + 'Form');
+                    if (form) form.classList.add('active');
+                });
+            });
+
+            // Login
+            document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var email = document.getElementById('loginEmail').value;
+                var password = document.getElementById('loginPassword').value;
+                var result = loginUser(email, password);
+                if (result.success) {
+                    var role = result.user.role === 'admin' ? '👑 Admin' : '👤 Client';
+                    showNotification('✅ ' + role + ' - Bonjour ' + result.user.name + ' ! Connexion réussie', 'success');
+                    updateAuthUI();
+                    closeModal();
+                    this.reset();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            });
+
+            // Register
+            document.getElementById('registerForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var name = document.getElementById('registerName').value.trim();
+                var email = document.getElementById('registerEmail').value.trim();
+                var phone = document.getElementById('registerPhone').value.trim();
+                var password = document.getElementById('registerPassword').value;
+                var confirm = document.getElementById('registerConfirm').value;
+
+                if (!name || !email || !phone || !password) {
+                    showNotification('Veuillez remplir tous les champs', 'error');
+                    return;
+                }
+                if (password !== confirm) {
+                    showNotification('Les mots de passe ne correspondent pas', 'error');
+                    return;
+                }
+                if (password.length < 6) {
+                    showNotification('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                    return;
+                }
+
+                var result = createUser(name, email, phone, password);
+                if (result.success) {
+                    showNotification('✅ Compte créé avec succès ! Bienvenue ' + name, 'success');
+                    var loginResult = loginUser(email, password);
+                    if (loginResult.success) {
+                        updateAuthUI();
+                        closeModal();
+                        this.reset();
+                    }
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            });
+
+            // Admin Login
+            document.getElementById('adminForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var email = document.getElementById('adminEmail').value;
+                var password = document.getElementById('adminPassword').value;
+                if (email === CONFIG.ADMIN_EMAIL && password === CONFIG.ADMIN_PASSWORD) {
+                    var sessionData = {
+                        userId: 'admin',
+                        name: 'Administrateur',
+                        email: CONFIG.ADMIN_EMAIL,
+                        phone: '',
+                        role: 'admin',
+                        color: 0,
+                        expires: Date.now() + CONFIG.SESSION_DURATION
+                    };
+                    try {
+                        localStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify(sessionData));
+                    } catch (e) { /* ignore */ }
+                    showNotification('✅ Connexion admin réussie', 'success');
+                    updateAuthUI();
+                    closeModal();
+                    setTimeout(function() { location.reload(); }, 1000);
+                } else {
+                    showNotification('❌ Identifiants incorrects', 'error');
+                }
+            });
+
+            // Admin Dashboard & Logout
+            document.getElementById('adminDashboardBtn')?.addEventListener('click', function() {
+                window.location.href = 'admin/users.html';
+            });
+            document.getElementById('adminLogoutBtn')?.addEventListener('click', function() {
+                if (confirm('Déconnexion du compte admin ?')) {
+                    logoutUser();
+                    showNotification('Déconnexion admin', 'success');
+                    updateAuthUI();
+                }
+            });
+
+            // Newsletter
+            document.getElementById('newsletterForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Merci pour votre inscription !', 'success');
+                this.reset();
+            });
+
+            // Security Form
+            document.getElementById('securityForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Demande envoyée ! Nous vous contacterons sous 24h', 'success');
+                this.reset();
+            });
+
+            // Back to Top
+            var backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    backToTop.classList.toggle('visible', window.scrollY > 300);
+                });
+                backToTop.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Exposer les fonctions
+            window.searchSecurity = searchSecurity;
+            window.openService = openService;
+            window.showContactForm = showContactForm;
+            window.orderWhatsApp = orderWhatsApp;
+            window.openLightbox = openLightbox;
+            window.closeLightbox = closeLightbox;
+            window.addToCart = addToCart;
+            window.addToWishlist = addToWishlist;
+
+            console.log('🛡️ Paname Security - Version avec authentification complète');
+            console.log('👥 ' + getUsers().length + ' utilisateurs enregistrés');
+            console.log('🔐 Admin: ' + CONFIG.ADMIN_EMAIL + ' / ' + CONFIG.ADMIN_PASSWORD);
+            console.log('🎨 Chaque client connecté a sa propre couleur');
+            console.log('📸 ' + gallery.length + ' interventions disponibles');
+            console.log('👤 ' + team.length + ' membres dans l\'équipe');
+        }
+
+        // ==================== LANCEMENT ====================
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
